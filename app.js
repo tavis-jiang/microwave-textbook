@@ -50,3 +50,51 @@
  const tocLinks=[...document.querySelectorAll('.toc nav a')];
  if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){tocLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}},{rootMargin:'-80px 0px -65% 0px'});document.querySelectorAll('.prose h2').forEach(h=>obs.observe(h));}
 })();
+
+/* final-review-course-switcher:start */
+(function () {
+ 'use strict';
+ if (document.getElementById('course-switcher-open')) return;
+ const courses = [
+  ['机器学习', 'https://tavis-jiang.github.io/final-review/ml/'],
+  ['通信原理', 'https://tavis-jiang.github.io/communication-textbook/'],
+  ['微波技术', 'https://tavis-jiang.github.io/microwave-textbook/'],
+  ['硬件描述语言与系统仿真', 'https://tavis-jiang.github.io/final-review/hdl/'],
+  ['数字信号处理', 'https://tavis-jiang.github.io/dsp-textbook/']
+ ];
+ const controls = document.querySelector('.reader-controls, .toolbar-actions') || document.querySelector('body > header');
+ if (!controls) return;
+ const style = document.createElement('style');
+ style.textContent = `
+ #course-switcher-open{font:inherit;font-size:12px;line-height:1.5;white-space:nowrap;border:1px solid var(--line,#c8d4ce);border-radius:5px;background:transparent;color:inherit;padding:6px 10px;cursor:pointer;flex-shrink:0}
+ #course-switcher-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:22px;border:1px solid var(--line,#c8d4ce);border-radius:12px;background:var(--paper,var(--bg,#fff));color:var(--text,var(--ink,#18352d));font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:auto}
+ #course-switcher-dialog::backdrop{background:#0008}
+ #course-switcher-dialog .course-switcher-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+ #course-switcher-dialog h2{font:600 21px/1.4 inherit;margin:0}
+ #course-switcher-dialog button{font:inherit;font-size:13px;color:inherit;border:1px solid var(--line,#c8d4ce);border-radius:5px;background:transparent;padding:6px 10px;cursor:pointer}
+ #course-switcher-dialog nav{display:grid;gap:8px}
+ #course-switcher-dialog nav a{display:block;padding:12px 14px;border:1px solid var(--line,#c8d4ce);border-radius:7px;font:inherit;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+ #course-switcher-dialog nav a:hover,#course-switcher-dialog nav a:focus-visible{background:var(--accent-light,#e7f0ec);outline:2px solid var(--accent,#176248);outline-offset:1px}
+ #course-switcher-dialog nav a[aria-current=page]{font-weight:650;border-color:var(--accent,#176248)}
+ #course-switcher-dialog .course-switcher-footer{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:13px}
+ #course-switcher-dialog .course-switcher-footer a{color:inherit;text-decoration:underline}
+ @media(max-width:600px){#course-switcher-open{padding:6px 8px}.reader-controls:has(#course-switcher-open){gap:5px}.toolbar-actions:has(#course-switcher-open){gap:5px}body>header:has(#course-switcher-open){flex-wrap:wrap}}
+ `;
+ document.head.append(style);
+ const opener=document.createElement('button');opener.id='course-switcher-open';opener.type='button';opener.textContent='换学科';opener.setAttribute('aria-haspopup','dialog');opener.setAttribute('aria-controls','course-switcher-dialog');
+ controls.prepend(opener);
+ const dialog=document.createElement('dialog');dialog.id='course-switcher-dialog';dialog.setAttribute('aria-labelledby','course-switcher-title');
+ const heading=document.createElement('div');heading.className='course-switcher-heading';
+ const title=document.createElement('h2');title.id='course-switcher-title';title.textContent='选择学科';
+ const close=document.createElement('button');close.type='button';close.textContent='关闭';close.setAttribute('aria-label','关闭学科切换');heading.append(title,close);dialog.append(heading);
+ const nav=document.createElement('nav');nav.setAttribute('aria-label','五科教材');
+ for(const [name,url] of courses){const a=document.createElement('a');a.href=url;a.textContent=name;if(location.href.startsWith(url)){a.setAttribute('aria-current','page');a.textContent+=' · 当前学科';}nav.append(a);}
+ dialog.append(nav);
+ const footer=document.createElement('div');footer.className='course-switcher-footer';
+ for(const [name,url] of [['全部教材书架','https://tavis-jiang.github.io/final-review/'],['学习资料','https://tavis-jiang.github.io/learning/'],['个人主页','https://tavis-jiang.github.io/']]){const a=document.createElement('a');a.textContent=name;a.href=url;footer.append(a);}
+ dialog.append(footer);document.body.append(dialog);
+ opener.addEventListener('click',()=>dialog.showModal());close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>opener.focus());
+ dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const b=dialog.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)dialog.close();});
+})();
+/* final-review-course-switcher:end */

@@ -65,3 +65,48 @@ h2 { border-color:var(--line); }
   .masthead button { font-size:0.75rem; padding:0.2rem 0.33rem; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Calibrated against the live blog article, not only the site's theme tokens. */
+@font-face{font-family:"Tavis Satoshi";src:url("https://tavisj.top/_astro/fonts/b372976faae541b1.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Tavis Satoshi";src:url("https://tavisj.top/_astro/fonts/8b39278bc39e0777.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+body{
+  background-image:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 25%,transparent),transparent);
+  background-size:100% 100vh;background-size:100% 100svh;background-repeat:no-repeat;
+  font-family:"Tavis Satoshi",ui-sans-serif,system-ui,-apple-system,"PingFang SC",sans-serif;
+  line-height:1.72;
+}
+body>header.masthead{
+  width:min(calc(100% - 2rem),65rem);
+  min-height:var(--masthead-height); border-color:transparent; background:transparent; backdrop-filter:none;
+  transition:background-color 150ms ease,border-color 150ms ease;
+}
+body.scrolled>header.masthead{
+  border-color:var(--line);
+  background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(12px);
+}
+.masthead .mast-brand{font-weight:500}
+.layout{
+  max-width:73rem; grid-template-columns:minmax(10rem,13rem) minmax(0,47.5rem) minmax(7rem,10rem);
+  gap:1.25rem;padding:2.35rem 1rem;
+}
+main{width:100%;max-width:47.5rem;margin-inline:auto}
+main :is(p,ul,ol,dl,blockquote,td,figcaption){color:var(--muted)}
+main :is(h1,h2,h3,strong,th){color:var(--fg)}
+main h1{font-size:clamp(1.5rem,2.3vw,1.875rem);line-height:1.2;font-weight:500;letter-spacing:-.025em}
+main h2{font-weight:600;line-height:1.3;margin-top:1.8em;padding-top:.55rem}
+main p a{color:var(--fg);font-weight:500;text-decoration-color:var(--accent)}
+main p a:hover{color:var(--accent)}
+main pre,main th{background:var(--card)}
+main .katex{color:inherit}
+@media(max-width:1100px){
+.layout{grid-template-columns:minmax(10rem,13rem) minmax(0,47.5rem);justify-content:center}
+}
+@media(max-width:760px){
+ .layout{padding:1.7rem 1rem}
+ body>header.masthead{border-radius:.75rem;min-height:var(--masthead-height);padding-inline:.28rem}
+ main h1{font-size:1.5rem;line-height:1.333}
+ main h2{font-size:1.19em}
+ .masthead .mast-tools button{min-height:2rem}
+}
+@media(prefers-reduced-motion:reduce){body>header.masthead{transition:none}}

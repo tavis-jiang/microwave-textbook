@@ -110,3 +110,16 @@ main .katex{color:inherit}
  .masthead .mast-tools button{min-height:2rem}
 }
 @media(prefers-reduced-motion:reduce){body>header.masthead{transition:none}}
+/* Keep in-page navigation available on narrow reader views. */
+.mobile-onpage{display:none}
+body:not(.reader-ready) .mast-tools{display:none}
+body:not(.dark) .masthead .mast-study{color:#31596e}
+@media(prefers-color-scheme:dark){
+ body:not(.reader-ready){--bg:hsl(240 20.54% 5.2%);--fg:hsl(0 0% 98%);--muted:hsl(240 5% 74.9%);--line:hsl(240 3.7% 22.9%);--card:hsl(240 5.9% 13%);--accent:hsl(195 95% 85%);--focus:hsl(240 4.9% 83.9%);color-scheme:dark}
+ body:not(.reader-ready) .masthead .mast-study{color:var(--accent)}
+}
+@media(max-width:760px){
+ body:not(.reader-ready) .sidebar{display:block;position:static;width:100%;max-height:none;margin:0 0 1.2rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card)}
+ body.menu .mobile-onpage{display:block;border-bottom:1px solid var(--line);padding-bottom:.65rem;margin-bottom:.6rem}
+ .mobile-onpage p:first-child{margin-top:.2rem}
+}
